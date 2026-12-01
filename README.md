@@ -9,6 +9,8 @@
 
 ![Da Vinchi !i Gaudi — GAUDI Processor](viz/da_vinchi_gaudi.svg)
 
+**[Запустить интерактивную витрину процессора GAUDI (GitHub Pages)](https://github.io)**
+
 ## Процессор `GAUDI` (`core/gaudi_x86_64.asm`)
 - **Имя архитектуры:** `GAUDI` (*Geometric Architecture for Unobserved Dynamical Invariants*).
 - **Принцип:** Самонесущий вычислительный контур без внешних наблюдателей и условных ветвлений (`branchless !i`), работающий в 64-байтной L1 кэш-линии (`gaudi_state`) на макроцикле $M_{504} = 504$ такта.
