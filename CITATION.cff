@@ -1,17 +1,10 @@
 cff-version: 1.2.0
 message: "If you use the GAUDI processor architecture or Da Vinchi !i Gaudi codebase, please cite it as below."
+type: software
 title: "Da Vinchi !i Gaudi: GAUDI Processor Architecture & Self-Supporting Geometry"
-version: 1.0.0
-date-released: 2026-12-01
+abstract: "Self-supporting 64-byte x86-64 branchless processor architecture (GAUDI) and generative catenary-vortex mechanics."
 authors:
   - family-names: "Loginov"
     given-names: "Sergey"
     orcid: "https://orcid.org"
 repository-code: "https://github.com"
-keywords:
-  - "GAUDI processor"
-  - "x86-64 assembly"
-  - "branchless computing"
-  - "catenary geometry"
-  - "Euler kernel"
-  - "Fibonacci lattice"
