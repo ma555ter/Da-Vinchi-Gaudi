@@ -1,0 +1,28 @@
+name: GAUDI Processor & Da Vinchi !i Gaudi CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-gaudi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install NASM & Binutils
+        run: sudo apt-get update && sudo apt-get install -y nasm binutils
+      - name: Assemble & Run GAUDI x86-64 Processor
+        run: |
+          nasm -f elf64 core/gaudi_x86_64.asm -o core/gaudi.o
+          ld core/gaudi.o -o core/gaudi_bin
+          ./core/gaudi_bin
+          rm -f core/gaudi.o core/gaudi_bin
+      - name: Verify Catenary, Mechanics & Vortex Modules
+        run: |
+          python3 catenary/arch_solver.py
+          python3 mechanics/leonardo_gears.py
+          python3 vortex/spiral_flow.py
+      - name: Validate Parchment SVG Diagram
+        run: python3 -c "import xml.etree.ElementTree as ET; ET.parse("viz/da_vinchi_gaudi.svg"); print("[SVG OK]")"
