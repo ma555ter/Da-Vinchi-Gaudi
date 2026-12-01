@@ -1,0 +1,13 @@
+{
+  "title": "Da Vinchi Gaudi: GAUDI Processor Architecture and Self-Supporting Geometry",
+  "upload_type": "software",
+  "description": "Self-supporting 64-byte x86-64 branchless processor architecture (GAUDI) and generative catenary-vortex mechanics.",
+  "creators": [
+    {
+      "name": "Loginov, Sergey",
+      "orcid": "0009-0004-1837-2053"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT"
+}
