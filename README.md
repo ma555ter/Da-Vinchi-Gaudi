@@ -9,6 +9,8 @@
 > *«Природа — наставница всех наставников» (Леонардо да Винчи) `!i` «Прямая линия принадлежит человеку, кривая — Богу» (Антонио Гауди).*
 
 
+**[Скачать второй препринт: архитектура процессора GAUDI (paper/gaudi_processor_en.pdf)](paper/gaudi_processor_en.pdf)**
+
 ![Da Vinchi !i Gaudi — GAUDI Processor](viz/da_vinchi_gaudi.svg)
 
 **[Запустить интерактивную витрину процессора GAUDI (GitHub Pages)](https://github.io)**
