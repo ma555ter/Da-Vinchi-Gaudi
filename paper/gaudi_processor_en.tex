@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage[margin=2.4cm]{geometry}
+
+\lstset{basicstyle=\ttfamily\small, frame=single, breaklines=true}
+
+\title{\textbf{GAUDI: A Branchless 64-Byte Cache-Line Architecture for Unobserved Dynamical Invariants and Scale-Free Geometry}}
+\author{Sergey Loginov\\
+\small ORCID: \href{https://orcid.org}{0009-0004-1837-2053}\\
+\small Repository: \href{https://github.com}{://github.com} \quad DOI: \href{https://doi.org}{10.5281/zenodo.24723558}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\textit{Dedicated to the memory of my grandfather---a mechanic with absolute pitch, who was my pedantic romantic, an archive of meaning.}\\[4pt]
+\textit{``The Universe does not play dice. Not its scale.}
+\end{center}
+
+\begin{abstract}
+We present \textbf{GAUDI} (\textit{Geometric Architecture for Unobserved Dynamical Invariants}), a self-supporting, branchless x86-64 computational architecture and open-source software framework (\texttt{Da-Vinchi-Gaudi}) designed to simulate scale-free dynamical systems without external observer flags or conditional branching penalties. Inspired by Antoni Gaud\i{}\s self-supporting catenary vaults that eliminate external buttresses and Leonardo da Vinci's gear-vortex mechanics, \texttt{GAUDI} encapsulates its complete state within a single 64-byte L1 cache line (\texttt{gaudi\_state}) isomorphic to the 8-dimensional octonion algebra $\mathbb{O}$. Dichotomies are resolved via a branchless choice-cancellation gate (\texttt{gaudi\_op\_i}) operating over a 504-tick synchronization macro-cycle ($M_{504} = 21 \times 24 = 3 \times \lvert PSL(2,7)\rvert = 7 \times 72$), while boundary singularities are absorbed algebraically via the Wheel nullity element $\Omega = 0/0$.
+\end{abstract}
+
+\section{Statement of Need and Architectural Philosophy}
+Conventional numerical solvers for multi-scale physics and generative geometry rely on conditional branching (\texttt{if/else}, \texttt{jmp}), floating-point exception traps at division-by-zero boundaries, and external observer state variables. On modern superscalar processors, branch mispredictions and cache-line splits degrade deterministic execution across coupled discrete-continuous grids.
+
+\textbf{GAUDI} resolves these bottlenecks by uniting the algebraic formalism of the \textit{Euler-kernel} (\texttt{Goryunov-Hawking-Universe}, DOI: \texttt{10.5281/zenodo.24691419}) with structural mechanics:
+\begin{enumerate}
+  \item \textbf{Internal Force Equilibrium (No External Buttresses):} All state transitions close internally within a 64-byte aligned memory block (\texttt{gaudi\_state}), eliminating external control flags.
+  \item \textbf{Branchless Choice Cancellation (\texttt{!i}):} Dual inputs $(A, B)$ are reduced to an invariant via bitwise \texttt{XOR}, \texttt{ADD}, and conditional move (\texttt{CMOVZ}) instructions in constant clock cycles.
+  \item \textbf{Algebraic Singularity Absorption ($\Omega = 0/0$):} The cyclic boundary $\iota(7) = \Omega$ in Carlstr\"om's Wheel algebra $\mathcal{W}$ is encoded as the 64-bit mask \texttt{0x8000000000000000}, triggering a unimodular Fibonacci scale shift ($\lvert\det M\rvert = 1$).
+\end{enumerate}
+
+\section{64-Byte L1 Cache-Line Microarchitecture}
+The resident processor state occupies exactly one x86-64 L1 cache line (64 bytes = $8 \times 64$-bit words), mapping directly to the eight basis dimensions of the octonion algebra $\mathbb{O}$ (Table~\ref{tab:gaudi_regs} and Figure~\ref{fig:gaudi_pipe}).
+
+\begin{table}[htbp]
+\centering
+\caption{64-Byte L1 Cache-Line State Map (\texttt{gaudi\_state}, Octonion $\mathbb{O}$ Isomorphism)}
+\label{tab:gaudi_regs}
+\begin{tabular}{clcl}
+\toprule
+\textbf{Offset} & \textbf{Register Field} & \textbf{Width} & \textbf{Algebraic \& Dynamical Role} \\
+\midrule
+\texttt{0x00} & \texttt{scale\_idx} & 64-bit & Fibonacci scale index $n$ ($\pi(k_n) = F_n$) \\
+\texttt{0x08} & \texttt{phase\_z7} & 64-bit & Orbital phase $j \in \{0\dots 6\}$ over cyclic group $\mathbb{Z}_7$ \\
+\texttt{0x10} & \texttt{f\_prev} & 64-bit & Previous Fibonacci lattice node $F_{n-1}$ \\
+\texttt{0x18} & \texttt{f\_curr} & 64-bit & Current Fibonacci lattice node $F_n$ \\
+\texttt{0x20} & \texttt{k21\_acc} & 64-bit & Discrete impulse counter (\textit{Staccato}, $\bmod 21$) \\
+\texttt{0x28} & \texttt{k24\_acc} & 64-bit & Continuous duration counter (\textit{Legato}, $\bmod 24$) \\
+\texttt{0x30} & \texttt{omega\_cnt} & 64-bit & Count of $\Omega = 0/0$ phase resets ($72$ per macro-cycle) \\
+\texttt{0x38} & \texttt{inv\_flags} & 64-bit & Wheel nullity flag (\texttt{0x8000000000000000}) \& \texttt{!i} status \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  \draw[thick, rounded corners, fill=gray!6] (0,0) rectangle (13.2,3.2);
+  \node[font=\bfseries\small] at (6.6,2.85) {GAUDI 64-Byte L1 Cache-Line Pipeline ($M_{504} = 21 \times 24 = 3 \times 168 = 7 \times 72$)};
+  \draw[thick, fill=white] (0.4,0.5) rectangle (3.4,2.3);
+  \node[align=center, font=\footnotesize] at (1.9,1.4) {\textbf{1. Input Pair}\\$(A, B) \in \text{RDI, RSI}$\\No \texttt{jmp} branches};
+  \draw[->, thick] (3.4,1.4) -- (4.3,1.4);
+  \draw[thick, fill=blue!8] (4.3,0.5) rectangle (8.3,2.3);
+  \node[align=center, font=\footnotesize] at (6.3,1.4) {\textbf{2. Gate \texttt{gaudi\_op\_i}}\\\texttt{xor} / \texttt{add} / \texttt{cmovz}\\$\mathbb{Z}_7$ Orbit ($j = 0\dots 6$)};
+  \draw[->, thick] (8.3,1.4) -- (9.2,1.4);
+  \draw[thick, fill=orange!10] (9.2,0.5) rectangle (12.8,2.3);
+  \node[align=center, font=\footnotesize] at (11.0,1.4) {\textbf{3. $\Omega = 0/0$ Reset}\\If $j = 7 \Rightarrow \Omega$\\$(F_{n-1}, F_n) \leftarrow (F_n, F_{n+1})$};
+\end{tikzpicture}
+\caption{Branchless execution pipeline of the \texttt{GAUDI} x86-64 core across the 504-tick resonator.}
+\label{fig:gaudi_pipe}
+\end{figure}
+
+\section{Applied Geometric and Kinematic Modules}
+The software distribution (\texttt{Da-Vinchi-Gaudi}) couples the x86-64 assembly kernel (\texttt{core/gaudi\_x86\_64.asm}) with four zero-dependency Python verification and rendering engines:
+\begin{itemize}
+  \item \textbf{Self-Supporting Catenary Vaults (\texttt{catenary/arch\_solver.py}):} Solves inverted catenary equilibrium profiles $y = a \cosh(x/a)$ with zero lateral thrust, minimizing bending moments analogously to branchless execution.
+  \item \textbf{Gear-Vortex Synchronization (\texttt{mechanics/leonardo\_gears.py}):} Models $z_1 = 21$ and $z_2 = 24$ gear trains yielding the whole-tone ratio $i = 24/21 = 8/7$, least-common synchronization $G_{168} = \lvert PSL(2,7)\rvert = 168$, and macro-cycle $M_{504} = 504$.
+  \item \textbf{Scale-Free Vortex Flow (\texttt{vortex/spiral\_flow.py}):} Integrates $\mathbb{Z}_7$ circulation across 72 golden-ratio ($\varphi$) turns, verifying exact zero net circulation closure over 504 ticks.
+  \item \textbf{Generative Parchment & Web Showcase (\texttt{viz/da_vinchi_gaudi.svg}, \texttt{index.html}):} Produces publication-grade vector schematics and an interactive browser simulation hosted via GitHub Pages.
+\end{itemize}
+
+\section{Reproducibility and Continuous Verification}
+Every commit to \texttt{Da-Vinchi-Gaudi} is verified automatically via GitHub Actions (\texttt{.github/workflows/ci.yml}), assembling \texttt{core/gaudi\_x86\_64.asm} with NASM, executing the native ELF64 binary, running numerical assertions across all Python modules, and validating XML/SVG schema integrity.
+
+\begin{thebibliography}{9}
+\bibitem{loginov_ghu} S.~Loginov, \textit{Goryunov--Hawking Universe: Scale-Free Cosmological and Algebraic Model (Euler-kernel v2.2)}, Zenodo, 2026. DOI: \href{https://doi.org}{10.5281/zenodo.24691419}.
+\bibitem{loginov_gaudi} S.~Loginov, \textit{Da Vinchi !i Gaudi: GAUDI Processor Architecture and Self-Supporting Geometry}, Zenodo, 2026. DOI: \href{https://doi.org}{10.5281/zenodo.24723558}.
+\bibitem{carlstrom} J.~Carlstr\"om, ``Wheels -- On Division by Zero, \textit{Mathematical Structures in Computer Science}, vol.~14, no.~1, pp.~143--184, 2004.
+\bibitem{baez} J.~C.~Baez, ``The Octonions, \textit{Bulletin of the American Mathematical Society}, vol.~39, no.~2, pp.~145--205, 2002.
+\end{thebibliography}
+
+\end{document}
