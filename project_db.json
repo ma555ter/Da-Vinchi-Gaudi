@@ -63,5 +63,31 @@
     "z7_turns": 72,
     "net_circulation_closure_at_504": 0.0,
     "ci_pipeline": ".github/workflows/ci.yml"
+  },
+  "03_fea_structural_analysis": {
+    "solver_module": "mechanics/fea_stress_solver.py",
+    "load_case": {
+      "input_torque_nm": 120.0,
+      "axial_misalignment_deg": 12.0,
+      "active_teeth_sharing_load": 7,
+      "dynamic_load_factor_kv": 1.15
+    },
+    "materials": {
+      "ring_40khn2ma": {
+        "yield_strength_mpa": 1080.0,
+        "contact_endurance_mpa": 1350.0,
+        "elastic_modulus_gpa": 210.0,
+        "poisson_ratio": 0.3
+      },
+      "satellite_brazh9_4": {
+        "yield_strength_mpa": 250.0,
+        "contact_endurance_mpa": 420.0,
+        "elastic_modulus_gpa": 115.0,
+        "poisson_ratio": 0.34
+      }
+    },
+    "acceptance_criteria": {
+      "min_safety_factor": 1.5
+    }
   }
 }

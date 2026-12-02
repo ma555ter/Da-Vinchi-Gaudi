@@ -28,6 +28,7 @@ jobs:
           python3 catenary/arch_solver.py
           python3 mechanics/leonardo_gears.py
           python3 mechanics/spherical_gear_504.py
+          python3 mechanics/fea_stress_solver.py
           python3 vortex/spiral_flow.py
       - name: Validate Parchment SVG Diagram
         run: python3 -c 'import xml.etree.ElementTree as ET; ET.parse("viz/da_vinchi_gaudi.svg"); print("[SVG OK]")'
