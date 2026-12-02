@@ -26,7 +26,7 @@ def run_gaudi_fea(db_path="project_db.json"):
 
     r_sat_m = sph["satellite_pitch_radius_mm"] / 1000.0
     mod = (2.0 * sph["sphere_inner_radius_mm"]) / sph["equator_teeth_z_ring"]
-    r_pin, r_sock = mod * 0.78, mod * 0.85
+    r_pin, r_sock = mod * 0.83, mod * 0.85
     f_tot = (loads["input_torque_nm"] / r_sat_m) * loads["dynamic_load_factor_kv"]
     n = loads["active_teeth_sharing_load"]
 
