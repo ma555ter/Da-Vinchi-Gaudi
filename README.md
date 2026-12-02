@@ -23,7 +23,8 @@
 - `core/` — `GAUDI` Processor (x86-64 NASM)
 - `docs/GAUDI_ISA.md` — **Technical Specification of the `GAUDI` Processor Architecture (ISA v1.0)**
 - `catenary/` — Gaudí catenary arches and vaults ($y = a \cosh(x/a)$)
-- `mechanics/` — Leonardo da Vinci kinematics and transmissions
+- `project_db.json` — **Unified Parametric Tree Database** binding 64-byte `gaudi_state` registers to geometry & kinematics
+- `mechanics/` — Leonardo da Vinci gear trains (`leonardo_gears.py`, $i = 24/21 = 8/7$) & 3-DOF spherical internal gear (`spherical_gear_504.py`, $504:168:24$)
 - `vortex/` — Vortex hydrodynamics and golden spirals ($\varphi$)
 - `viz/` — Vector blueprint workshop (`SVG`)
 
