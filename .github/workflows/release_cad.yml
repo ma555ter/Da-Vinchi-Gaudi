@@ -1,39 +1,42 @@
-name: GAUDI CAD 3D Release (.STEP)
+name: Build & Release CAD Artifacts (1:1 & 1.5x Prototype)
 
 on:
   push:
     tags:
-      - "v*"
+      - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-and-publish-step:
+  build-cad:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Setup Micromamba & CadQuery
-        uses: mamba-org/setup-micromamba@v2
+      - uses: actions/setup-python@v5
         with:
-          environment-name: cad
-          create-args: >-
-            python=3.11
-            cadquery
-            -c conda-forge
-
-      - name: Generate 3D STEP Models
-        shell: bash -el {0}
+          python-version: '3.11'
+      - name: Install CadQuery
+        run: pip install --upgrade pip && pip install cadquery numpy scipy
+      - name: Generate 1:1 & 1.5x CAD
         run: |
           python mechanics/spherical_gear_504.py
-          ls -lh mechanics/artifacts/
-
-      - name: Publish GitHub Release
+          python mechanics/leonardo_gears.py
+          python prototype_3d_print/slice_gaudi_sphere.py
+          python prototype_3d_print/build_leonardo_manual_drive.py
+          python prototype_3d_print/build_exhibition_stand.py
+          python prototype_3d_print/build_nameplate.py
+      - name: Package ZIP
+        run: |
+          mkdir -p release_bundles
+          zip -r release_bundles/gaudi_cad_1x_engineering.zip mechanics/artifacts/*.step
+          zip -r release_bundles/gaudi_prototype_1_5x_3dprint.zip mechanics/artifacts/sliced_12_parts/ mechanics/artifacts/manual_drive_24_21/ mechanics/artifacts/exhibition_stand/ prototype_3d_print/README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gaudi-cad-bundles
+          path: release_bundles/*.zip
+      - if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
-          files: |
-            mechanics/artifacts/*.step
-            project_db.json
-            paper/gaudi_processor_en.pdf
+          files: release_bundles/*.zip

@@ -28,6 +28,7 @@
 - `catenary/` — Gaudí catenary arches and vaults ($y = a \cosh(x/a)$)
 - `project_db.json` — **Unified Parametric Tree Database** binding 64-byte `gaudi_state` registers to geometry & kinematics
 - `mechanics/` — Leonardo da Vinci gear trains (`leonardo_gears.py`, $i = 24/21 = 8/7$) & 3-DOF spherical internal gear (`spherical_gear_504.py`, $504:168:24$)
+- `prototype_3d_print/` — **1.5x 3D-Printable Exhibition Prototype** (12-sector sliced M504 sphere, 24:21 manual drive, 12° stand & nameplate)
 - `vortex/` — Vortex hydrodynamics and golden spirals ($\varphi$)
 - `viz/` — Vector blueprint workshop (`SVG`)
 
