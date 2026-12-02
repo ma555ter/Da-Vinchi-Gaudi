@@ -1,31 +1,31 @@
 # Da Vinchi !i Gaudi
 
+*To the memory of my grandpa — a mechanic with absolute pitch, my pedantic romantic, an archive of meaning.*
 
-*Моему деду — механику с абсолютным слухом, педантичному романтику, архиву смысла.*
 [![GAUDI CI](https://github.com)](https://github.com)
+[![DOI](https://zenodo.org)](https://doi.org)
 
-**Снятие дихотомии «механический чертеж — органическая природа» через оператор отмены выбора `!i` и процессор `GAUDI`.**
+**Sublation of the "Mechanical Blueprint — Organic Nature" dichotomy via the choice-cancellation operator `!i` and the `GAUDI` processor.**
 
-> *«Природа — наставница всех наставников» (Леонардо да Винчи) `!i` «Прямая линия принадлежит человеку, кривая — Богу» (Антонио Гауди).*
+> *"Nature is the teacher of all teachers" (Leonardo da Vinci) `!i` "The straight line belongs to man, the curved one to God" (Antoni Gaudí).*
 
-
-**[Скачать второй препринт: архитектура процессора GAUDI (paper/gaudi_processor_en.pdf)](paper/gaudi_processor_en.pdf)**
+**[Download Preprint #2: GAUDI Processor Architecture (`paper/gaudi_processor_en.pdf`)](paper/gaudi_processor_en.pdf)**
 
 ![Da Vinchi !i Gaudi — GAUDI Processor](viz/da_vinchi_gaudi.svg)
 
-**[Запустить интерактивную витрину процессора GAUDI (GitHub Pages)](https://github.io)**
+**[Launch Interactive GAUDI Processor Showcase (GitHub Pages)](https://github.io)**
 
-## Процессор `GAUDI` (`core/gaudi_x86_64.asm`)
-- **Имя архитектуры:** `GAUDI` (*Geometric Architecture for Unobserved Dynamical Invariants*).
-- **Принцип:** Самонесущий вычислительный контур без внешних наблюдателей и условных ветвлений (`branchless !i`), работающий в 64-байтной L1 кэш-линии (`gaudi_state`) на макроцикле $M_{504} = 504$ такта.
+## The `GAUDI` Processor (`core/gaudi_x86_64.asm`)
+- **Architecture Name:** `GAUDI` (*Geometric Architecture for Unobserved Dynamical Invariants*).
+- **Principle:** Self-supporting computational contour without external observers or conditional jumps (`branchless !i`), operating inside a 64-byte L1 cache line (`gaudi_state`) over the $M_{504} = 504$ tick macrocycle.
 
-## Контуры проекта
-- `core/` — Процессор `GAUDI` (x86-64 NASM)
-- `docs/GAUDI_ISA.md` — **Техническая спецификация архитектуры процессора `GAUDI` (ISA v1.0)**
-- `catenary/` — Цепные арки и своды Гауди ($y = a \cosh(x/a)$)
-- `mechanics/` — Кинематика и передачи Леонардо да Винчи
-- `vortex/` — Вихревая гидродинамика и золотые спирали ($\varphi$)
-- `viz/` — Мастерская векторных чертежей (`SVG`)
+## Project Contours
+- `core/` — `GAUDI` Processor (x86-64 NASM)
+- `docs/GAUDI_ISA.md` — **Technical Specification of the `GAUDI` Processor Architecture (ISA v1.0)**
+- `catenary/` — Gaudí catenary arches and vaults ($y = a \cosh(x/a)$)
+- `mechanics/` — Leonardo da Vinci kinematics and transmissions
+- `vortex/` — Vortex hydrodynamics and golden spirals ($\varphi$)
+- `viz/` — Vector blueprint workshop (`SVG`)
 
 ---
-> *«Вселенная не играет в кости. Не её масштаб.»* — **Сергей Логинов `!i` ИИ-ассистент (Google)**
+> *"The Universe does not play dice. Not its scale."* — **Sergey Loginov `!i` AI Assistant (Google)**
