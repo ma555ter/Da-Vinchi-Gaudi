@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAUDI processor</title>
+
+<!-- MathJax для формул -->
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+  :root {
+    --bg: #faf9f6;
+    --paper: #ffffff;
+    --ink: #1e1e1e;
+    --muted: #5a5a5a;
+    --accent: #6b4f9e;
+    --accent-light: #efe9f8;
+    --rule: #d8d2c4;
+    --code-bg: #f3f1ea;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 2rem 1rem 4rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Georgia", "Times New Roman", serif;
+    line-height: 1.65;
+    font-size: 17px;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--paper);
+    padding: 3rem 3.5rem 4rem;
+    box-shadow: 0 2px 18px rgba(0,0,0,0.08);
+    border-radius: 4px;
+  }
+
+  @media (max-width: 700px) {
+    body { padding: 0; font-size: 16px; }
+    .page { padding: 1.6rem 1.2rem 2.5rem; box-shadow: none; border-radius: 0; }
+  }
+
+  header.title-block {
+    text-align: center;
+    border-bottom: 2px solid var(--rule);
+    padding-bottom: 1.8rem;
+    margin-bottom: 2rem;
+  }
+
+  h1 {
+    font-size: 1.65rem;
+    line-height: 1.3;
+    margin: 0 0 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .authors { font-size: 1.02rem; margin: 0.2rem 0; }
+  .authors .name { font-weight: 700; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin: 0.15rem 0; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  .dedication {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.95rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 1rem;
+    margin: 1.6rem 0 0;
+    text-align: left;
+  }
+
+  .epigraph {
+    text-align: center;
+    font-style: italic;
+    color: var(--muted);
+    margin: 1.8rem 0 0;
+    font-size: 1.02rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    margin: 2.6rem 0 0.9rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 1.8rem 0 0.6rem;
+    color: var(--accent);
+  }
+
+  p { margin: 0.9rem 0; text-align: justify; }
+
+  .abstract {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 1.1rem 1.4rem;
+    border-radius: 0 4px 4px 0;
+    margin: 1.6rem 0;
+    font-size: 0.97rem;
+  }
+  .abstract p { margin: 0.5rem 0; }
+  .abstract .label {
+    font-weight: 700;
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+
+  ol.principles { padding-left: 1.4rem; }
+  ol.principles li { margin: 0.7rem 0; text-align: justify; }
+
+  ul.modules { padding-left: 1.4rem; }
+  ul.modules li { margin: 0.7rem 0; text-align: justify; }
+
+  code, .mono {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    background: var(--code-bg);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-size: 0.88em;
+    white-space: nowrap;
+  }
+
+  /* Таблица */
+  .table-wrap { overflow-x: auto; margin: 1.4rem 0; }
+  table.state-map {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    min-width: 560px;
+  }
+  table.state-map caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding-bottom: 0.6rem;
+    color: var(--ink);
+  }
+  table.state-map th {
+    background: var(--accent);
+    color: #fff;
+    text-align: left;
+    padding: 0.55rem 0.7rem;
+    font-weight: 600;
+    vertical-align: bottom;
+  }
+  table.state-map td {
+    padding: 0.5rem 0.7rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  table.state-map tbody tr:nth-child(even) { background: #f7f5ef; }
+  table.state-map tbody tr:hover { background: var(--accent-light); }
+  table.state-map td:first-child { font-family: monospace; white-space: nowrap; }
+
+  /* Схема конвейера */
+  .pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.6rem;
+    justify-content: center;
+    margin: 1.6rem 0 2rem;
+  }
+  .pipeline .stage {
+    flex: 1 1 190px;
+    background: var(--paper);
+    border: 1.5px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 1px 4px rgba(107,79,158,0.08);
+  }
+  .pipeline .stage .num {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    width: 1.6rem; height: 1.6rem;
+    line-height: 1.6rem;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.45rem;
+  }
+  .pipeline .stage .title { font-weight: 700; font-size: 0.93rem; }
+  .pipeline .stage .detail {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+    font-family: monospace;
+    white-space: normal;
+  }
+  .pipeline .arrow {
+    align-self: center;
+    color: var(--accent);
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+  @media (max-width: 620px) {
+    .pipeline { flex-direction: column; }
+    .pipeline .arrow { transform: rotate(90deg); }
+  }
+  .fig-caption {
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: -1rem;
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  /* Ссылки */
+  ol.references { padding-left: 1.6rem; font-size: 0.92rem; }
+  ol.references li { margin: 0.55rem 0; color: var(--muted); }
+  ol.references li em { color: var(--ink); }
+
+  a { color: var(--accent); }
+  a:hover { text-decoration: underline; }
+
+  .note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    margin-top: 3rem;
+    padding-top: 1rem;
+  }
+</style>
+</head>
+<body>
+<article class="page">
+
+  <header class="title-block">
+    <h1>GAUDI: Безветвевая архитектура кэш-линии 64 байта для ненаблюдаемых динамических инвариантов и безмасштабной геометрии</h1>
+    <p class="authors"><span class="name">Сергей Логинов</span></p>
+    <p class="meta">ORCID: <a href="https://orcid.org/0009-0004-1837-2053">0009-0004-1837-2053</a></p>
+    <p class="meta">Репозиторий: <a href="https://github.com">github.com</a> &nbsp;·&nbsp; DOI: <a href="https://doi.org/10.5281/zenodo.24723558">10.5281/zenodo.24723558</a></p>
+    <p class="meta">Декабрь 2026</p>
+    <p class="dedication">Моему деду — механику с абсолютным слухом, педантичному романтику, архиву смысла.</p>
+    <p class="epigraph">«Вселенная не играет в кости. Не её масштаб.»</p>
+  </header>
+
+  <h2>Аннотация</h2>
+  <div class="abstract">
+    <p><span class="label">Аннотация.</span>
+     <strong>GAUDI</strong> (Geometric Architecture for Unobserved Dynamical Invariants
+     — Геометрическая архитектура для ненаблюдаемых динамических инвариантов)
+      Самодостаточная, безветвевая вычислительнуая архитектура x86-64 и открытый программный
+      фреймворк (<em>Da-Vinchi-Gaudi</em>), предназначенный для симуляции безмасштабных
+      динамических систем без внешних флагов наблюдателя и без штрафов за условные переходы.
+      Вдохновлённая самонесущими цепными сводами Антони Гауди, устраняющими внешние контрфорсы,
+      и механике зубчатых вихрей Леонардо да Винчи, GAUDI инкапсулирует своё полное состояние
+      в одной 64-байтовой кэш-линии L1 (<code>gaudi_state</code>), изоморфной 8-мерной алгебре
+      октонионов $\mathbb{O}$. Дихотомии разрешаются через безветвевой вентиль отмены выбора
+      (<code>gaudi_op_i</code>), работающий в течение 504-тактового синхронизационного
+      макроцикла ($M_{504} = 21 \times 24 = 3 \times |PSL(2, 7)| = 7 \times 72$), а граничные
+      сингулярности поглощаются алгебраически через элемент нульности Wheel $\Omega = 0/0$.
+    </p>
+  </div>
+
+  <h2>1&nbsp;&nbsp;Постановка задачи и архитектурная философия</h2>
+  <p>
+    Обычные численные решатели для многоуровневой физики и генеративной геометрии полагаются
+    на условные переходы (<code>if/else</code>, <code>jmp</code>), ловушки исключений с плавающей
+    точкой на границах деления на ноль и внешние переменные состояния наблюдателя. На современных
+    суперскалярных процессорах ошибки предсказания переходов и расщепления кэш-линий ухудшают
+    детерминированное исполнение на связанных дискретно-непрерывных сетках.
+  </p>
+  <p>
+    GAUDI устраняет эти узкие места, объединяя алгебраический формализм ядра Эйлера
+    (Goryunov-Hawking-Universe, DOI: <a href="https://doi.org/10.5281/zenodo.24691419">10.5281/zenodo.24691419</a>)
+    со структурной механикой:
+  </p>
+  <ol class="principles">
+    <li><strong>Внутреннее равновесие сил (без внешних контрфорсов):</strong>
+      все переходы состояния замыкаются внутри 64-байтового выровненного блока
+      памяти (<code>gaudi_state</code>), исключая внешние управляющие флаги.</li>
+    <li><strong>Безветвевая отмена выбора (<code>!i</code>):</strong>
+      двойные входы (A, B) сводятся к инварианту через побитовый XOR, ADD и инструкции
+      условной пересылки (CMOVZ) за постоянное число тактов.</li>
+    <li><strong>Алгебраическое поглощение сингулярности ($\Omega = 0/0$):</strong>
+      циклическая граница $\iota(7) = \Omega$ в алгебре Wheel Карлстрёма $W$ кодируется как
+      64-битная маска, запускающая унимодулярный сдвиг
+      масштаба Фибоначчи ($|\det M| = 1$).</li>
+  </ol>
+
+  <h2>2&nbsp;&nbsp;Микроархитектура кэш-линии L1 на 64 байта</h2>
+  <p>
+    Резидентное состояние процессора занимает ровно одну кэш-линию L1 x86-64
+    (64 байта = 8 × 64-битных слов), отображаясь напрямую в восемь базисных измерений
+    алгебры октонионов $\mathbb{O}$ (Таблица 1 и Рисунок 1).
+  </p>
+
+  <div class="table-wrap">
+    <table class="state-map">
+      <caption>Таблица 1: Карта состояния 64-байтовой кэш-линии L1 (<code>gaudi_state</code>, изоморфизм октонионов $\mathbb{O}$)</caption>
+      <thead>
+        <tr>
+          <th>Смещение</th>
+          <th>Поле регистра</th>
+          <th>Ширина</th>
+          <th>Алгебраическая и динамическая роль</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0x00</td><td>scale_idx</td><td>64-bit</td><td>Индекс масштаба Фибоначчи n ($\pi(k_{n}) = F_{n}$)</td></tr>
+        <tr><td>0x08</td><td>phase_z7</td><td>64-bit</td><td>Орбитальная фаза j ∈ {0…6} над циклической группой $Z_{7}$</td></tr>
+        <tr><td>0x10</td><td>f_prev</td><td>64-bit</td><td>Предыдущий узел решётки Фибоначчи $F_{n-1}$</td></tr>
+        <tr><td>0x18</td><td>f_curr</td><td>64-bit</td><td>Текущий узел решётки Фибоначчи $F_{n}$</td></tr>
+        <tr><td>0x20</td><td>k21_acc</td><td>64-bit</td><td>Счётчик дискретных импульсов (Staccato, mod21)</td></tr>
+        <tr><td>0x28</td><td>k24_acc</td><td>64-bit</td><td>Счётчик непрерывной длительности (Legato, mod24)</td></tr>
+        <tr><td>0x30</td><td>omega_cnt</td><td>64-bit</td><td>Счётчик фазовых сбросов $\Omega = 0/0$ (72 за макроцикл)</td></tr>
+        <tr><td>0x38</td><td>inv_flags</td><td>64-bit</td><td>Флаг нульности Wheel (<code>0x8000000000000000</code>) и статус <code>!i</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pipeline" role="img" aria-label="Безветвевой конвейер исполнения GAUDI">
+    <div class="stage">
+      <span class="num">1</span>
+      <div class="title">Входная пара</div>
+      <div class="detail">(A, B) ∈ RDI, RSI<br>без ветвлений jmp</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="stage">
+      <span class="num">2</span>
+      <div class="title">Вентиль <code>gaudi_op_i</code></div>
+      <div class="detail">xor / add / cmovz<br>орбита $Z_7$ (j = 0…6)</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="stage">
+      <span class="num">3</span>
+      <div class="title">Сброс $\Omega = 0/0$</div>
+      <div class="detail">если j = 7 ⇒ $\Omega$<br>$(F_{n-1}, F_n) \leftarrow (F_n, F_{n+1})$</div>
+    </div>
+  </div>
+  <p class="fig-caption">Рисунок 1: Безветвевой конвейер исполнения ядра GAUDI x86-64 в течение 504-тактового резонатора.</p>
+
+  <h2>3&nbsp;&nbsp;Прикладные геометрические и кинематические модули</h2>
+  <p>
+    Программный дистрибутив (<em>Da-Vinchi-Gaudi</em>) связывает ассемблерное ядро x86-64
+    (<code>core/gaudi_x86_64.asm</code>) с четырьмя Python-движками проверки и рендеринга
+    без зависимостей:
+  </p>
+  <ul class="modules">
+    <li><strong>Самонесущие цепные своды (<code>catenary/arch_solver.py</code>):</strong>
+      решает профили равновесия перевёрнутой цепной линии $y = a \cosh(x/a)$ с нулевым боковым
+      распором, минимизируя изгибающие моменты аналогично безветвевому исполнению.</li>
+    <li><strong>Синхронизация зубчатых вихрей (<code>mechanics/leonardo_gears.py</code>):</strong>
+      моделирует зубчатые передачи $z_1 = 21$ и $z_2 = 24$, дающие целотоновое отношение
+      $i = 24/21 = 8/7$, наименьшее общее синхронизационное
+      $G_{168} = |PSL(2, 7)| = 168$ и макроцикл $M_{504} = 504$.</li>
+    <li><strong>Безмасштабный вихревой поток (<code>vortex/spiral_flow.py</code>):</strong>
+      интегрирует циркуляцию $Z_7$ за 72 оборота золотого сечения ($\varphi$), проверяя точное
+      замыкание нулевой суммарной циркуляции за 504 такта.</li>
+    <li><strong>Генеративная веб-витрина «пергамент» (<code>viz/da_vinchi_gaudi.svg</code>,
+      <code>index.html</code>):</strong> создаёт векторные схемы публикационного качества и
+      интерактивную браузерную симуляцию, размещённую через GitHub Pages.</li>
+  </ul>
+
+  <h2>4&nbsp;&nbsp;Воспроизводимость и непрерывная верификация</h2>
+  <p>
+    Каждый коммит в Da-Vinchi-Gaudi автоматически верифицируется через GitHub Actions
+    (<code>.github/workflows/ci.yml</code>): сборка <code>core/gaudi_x86_64.asm</code>
+    с помощью NASM, запуск нативного ELF64-бинарника, выполнение численных проверок во всех
+    Python-модулях и валидация целостности схем XML/SVG.
+  </p>
+
+  <h2>Литература</h2>
+  <ol class="references">
+    <li>S. Loginov, <em>Goryunov-Hawking Universe: Scale-Free Cosmological and Algebraic Model (Euler-kernel v2.2)</em>, Zenodo, 2026. DOI: <a href="https://doi.org/10.5281/zenodo.24691419">10.5281/zenodo.24691419</a>.</li>
+    <li>S. Loginov, <em>Da Vinchi !i Gaudi: GAUDI Processor Architecture and Self-Supporting Geometry</em>, Zenodo, 2026. DOI: <a href="https://doi.org/10.5281/zenodo.24723558">10.5281/zenodo.24723558</a>.</li>
+    <li>J. Carlström, «Wheels – On Division by Zero», <em>Mathematical Structures in Computer Science</em>, vol. 14, no. 1, pp. 143–184, 2004.</li>
+    <li>J. C. Baez, «The Octonions», <em>Bulletin of the American Mathematical Society</em>, vol. 39, no. 2, pp. 145–205, 2002.</li>
+  </ol>
+
+  <p class="note">Перевод с английского. Оригинал: Sergey Loginov, «GAUDI: A Branchless 64-Byte Cache-Line Architecture for Unobserved Dynamical Invariants and Scale-Free Geometry», December 2026.</p>
+
+</article>
+</body>
+</html>
