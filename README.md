@@ -34,3 +34,5 @@
 
 ---
 > *"The Universe does not play dice. Not its scale."* — **Sergey Loginov `!i` AI Assistant (Google)**
+
+- [**Information !i Gravitation**](https://github.com{U}/Information-i-Gravitation) ([**Live Web Explorer**](https://ma555ter.github.io/Information-i-Gravitation/)) — Unified M504 Relational & Graph Database (`cell !i` Möbius engine)
