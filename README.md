@@ -13,6 +13,8 @@
 
 ![Da Vinchi !i Gaudi — GAUDI Processor](viz/da_vinchi_gaudi.svg)
 
+![Unified 3-DOF Mechanics & Computational Contour (M504)](https://github.com)
+
 **[Launch Interactive GAUDI Processor Showcase (GitHub Pages)](https://github.io)**
 
 ## The `GAUDI` Processor (`core/gaudi_x86_64.asm`)
@@ -22,6 +24,7 @@
 ## Project Contours
 - `core/` — `GAUDI` Processor (x86-64 NASM)
 - `docs/GAUDI_ISA.md` — **Technical Specification of the `GAUDI` Processor Architecture (ISA v1.0)**
+- `docs/MECHANICS_ARCHITECTURE.md` — **Unified 3-DOF Mechanics & FEA Specification (`504:168:24`)**
 - `catenary/` — Gaudí catenary arches and vaults ($y = a \cosh(x/a)$)
 - `project_db.json` — **Unified Parametric Tree Database** binding 64-byte `gaudi_state` registers to geometry & kinematics
 - `mechanics/` — Leonardo da Vinci gear trains (`leonardo_gears.py`, $i = 24/21 = 8/7$) & 3-DOF spherical internal gear (`spherical_gear_504.py`, $504:168:24$)
