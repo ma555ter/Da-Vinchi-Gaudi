@@ -19,10 +19,12 @@ jobs:
           ld core/gaudi.o -o core/gaudi_bin
           ./core/gaudi_bin
           rm -f core/gaudi.o core/gaudi_bin
-      - name: Verify Catenary, Mechanics & Vortex Modules
+      - name: Validate Project DB & Run Catenary, Mechanics, Vortex Modules
         run: |
+          python3 -m json.tool project_db.json > /dev/null
           python3 catenary/arch_solver.py
           python3 mechanics/leonardo_gears.py
+          python3 mechanics/spherical_gear_504.py
           python3 vortex/spiral_flow.py
       - name: Validate Parchment SVG Diagram
-        run: python3 -c "import xml.etree.ElementTree as ET; ET.parse("viz/da_vinchi_gaudi.svg"); print("[SVG OK]")"
+        run: python3 -c 'import xml.etree.ElementTree as ET; ET.parse("viz/da_vinchi_gaudi.svg"); print("[SVG OK]")'

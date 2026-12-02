@@ -1,0 +1,67 @@
+{
+  "project_metadata": {
+    "repository": "Da-Vinchi-Gaudi",
+    "author": "Sergey Loginov",
+    "orcid": "0009-0004-1837-2053",
+    "doi": "10.5281/zenodo.24723558",
+    "euler_kernel_doi": "10.5281/zenodo.24691419"
+  },
+  "00_core_gaudi_isa": {
+    "source": "core/gaudi_x86_64.asm",
+    "cache_line_bytes": 64,
+    "algebra": "Octonion_O_and_Carlstrom_Wheel_W",
+    "execution_mode": "branchless_cmovz",
+    "state_registers_offset_map": {
+      "0x00": "scale_idx (Fibonacci n)",
+      "0x08": "phase_z7 (j in 0..6, Z7 orbit)",
+      "0x10": "f_prev (F_{n-1})",
+      "0x18": "f_curr (F_n)",
+      "0x20": "k21_acc (Staccato mod 21)",
+      "0x28": "k24_acc (Legato mod 24)",
+      "0x30": "omega_cnt (72 resets per macro-cycle)",
+      "0x38": "inv_flags (0x8000000000000000 Omega & !i)"
+    },
+    "invariants": {
+      "Z7_orbit": 7,
+      "k21_staccato": 21,
+      "k24_legato": 24,
+      "G168_psl2_7": 168,
+      "omega_resets": 72,
+      "M504_macro_cycle": 504
+    }
+  },
+  "01_mechanics_and_geometry": {
+    "whole_tone_ratio": {
+      "z1_staccato": 21,
+      "z2_legato": 24,
+      "ratio_i": "24/21 = 8/7",
+      "lcm_sync_g168": 168,
+      "macro_closure_m504": 504
+    },
+    "spherical_internal_gear": {
+      "module_script": "mechanics/spherical_gear_504.py",
+      "sphere_inner_radius_mm": 150.0,
+      "equator_teeth_z_ring": 504,
+      "satellite_teeth_z_sat": 168,
+      "reduction_ratio": "504/168 = 3:1",
+      "satellite_pitch_radius_mm": 50.0,
+      "carrier_orbit_radius_mm": 100.0,
+      "separator_windows_k24": 24,
+      "angular_step_deg": 0.7142857142857143,
+      "omega_phase_shift_deg": 0.35714285714285715
+    },
+    "cardan_catenary_splines": {
+      "arch_solver_ref": "catenary/arch_solver.py",
+      "profile_curve": "y = a * cosh(x / a)",
+      "total_meridional_splines": 504,
+      "sectors": "24 x 21",
+      "max_misalignment_deg": 18.0
+    }
+  },
+  "02_vortex_and_validation": {
+    "vortex_module": "vortex/spiral_flow.py",
+    "z7_turns": 72,
+    "net_circulation_closure_at_504": 0.0,
+    "ci_pipeline": ".github/workflows/ci.yml"
+  }
+}
