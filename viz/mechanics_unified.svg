@@ -1,0 +1,61 @@
+<svg xmlns="http://w3.org" viewBox="0 0 920 420" width="920" height="420">
+  <rect width="920" height="420" fill="#fbf7ee" stroke="#8b7355" stroke-width="2"/>
+  <text x="460" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#3a2613">
+    DA VINCHI !i GAUDI — UNIFIED 3-DOF MECHANICAL &amp; COMPUTATIONAL CONTOUR (M504)
+  </text>
+  <line x1="40" y1="48" x2="880" y2="48" stroke="#c2b299" stroke-width="1"/>
+
+  <!-- Box 1: GAUDI Core -->
+  <rect x="40" y="75" width="180" height="110" rx="6" fill="#f0e6d2" stroke="#3a2613" stroke-width="1.5"/>
+  <text x="130" y="100" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="#3a2613">1. GAUDI CORE (ASM)</text>
+  <text x="130" y="122" text-anchor="middle" font-family="monospace" font-size="11" fill="#5c4024">64-Byte L1 State</text>
+  <text x="130" y="142" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b4513">Z7 Orbit -&gt; Omega 0/0</text>
+  <text x="130" y="162" text-anchor="middle" font-family="monospace" font-size="11" fill="#3a2613">Branchless (!i)</text>
+
+  <!-- Box 2: Leonardo Whole Tone -->
+  <rect x="260" y="75" width="180" height="110" rx="6" fill="#f0e6d2" stroke="#3a2613" stroke-width="1.5"/>
+  <text x="350" y="100" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="#3a2613">2. LEONARDO GEARS</text>
+  <text x="350" y="122" text-anchor="middle" font-family="monospace" font-size="11" fill="#5c4024">z1=21 !i z2=24</text>
+  <text x="350" y="142" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b4513">Ratio i = 8/7</text>
+  <text x="350" y="162" text-anchor="middle" font-family="monospace" font-size="11" fill="#3a2613">LCM Sync G168</text>
+
+  <!-- Box 3: Spherical Gear 504:168:24 -->
+  <rect x="480" y="75" width="190" height="110" rx="6" fill="#e8dcc4" stroke="#8b4513" stroke-width="2"/>
+  <text x="575" y="100" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="#8b4513">3. SPHERICAL 3-DOF</text>
+  <text x="575" y="122" text-anchor="middle" font-family="monospace" font-size="11" fill="#3a2613">Ring 504 : Sat 168 (3:1)</text>
+  <text x="575" y="142" text-anchor="middle" font-family="monospace" font-size="11" fill="#2e6b62">Carrier K24 | Tilt 18 deg</text>
+  <text x="575" y="162" text-anchor="middle" font-family="monospace" font-size="11" fill="#b22222">FEA: SF_c=2.65 PASS</text>
+
+  <!-- Box 4: Catenary & Vortex -->
+  <rect x="710" y="75" width="170" height="110" rx="6" fill="#f0e6d2" stroke="#3a2613" stroke-width="1.5"/>
+  <text x="795" y="100" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="#3a2613">4. CATENARY/VORTEX</text>
+  <text x="795" y="122" text-anchor="middle" font-family="monospace" font-size="11" fill="#5c4024">y = a cosh(x/a)</text>
+  <text x="795" y="142" text-anchor="middle" font-family="monospace" font-size="11" fill="#2e6b62">72 Phi Turns = 504</text>
+  <text x="795" y="162" text-anchor="middle" font-family="monospace" font-size="11" fill="#3a2613">Zero Net Thrust</text>
+
+  <!-- Arrows -->
+  <line x1="220" y1="130" x2="255" y2="130" stroke="#3a2613" stroke-width="2"/>
+  <polygon points="260,130 252,126 252,134" fill="#3a2613"/>
+  <line x1="440" y1="130" x2="475" y2="130" stroke="#3a2613" stroke-width="2"/>
+  <polygon points="480,130 472,126 472,134" fill="#3a2613"/>
+  <line x1="670" y1="130" x2="705" y2="130" stroke="#3a2613" stroke-width="2"/>
+  <polygon points="710,130 702,126 702,134" fill="#3a2613"/>
+
+  <!-- Bottom Schematic: Spherical Cross-Section -->
+  <circle cx="460" cy="300" r="95" fill="none" stroke="#3a2613" stroke-width="2.5"/>
+  <circle cx="460" cy="300" r="88" fill="none" stroke="#8b7355" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="460" cy="300" r="63" fill="none" stroke="#2e6b62" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <circle cx="523" cy="300" r="31.5" fill="rgba(218,165,32,0.25)" stroke="#8b4513" stroke-width="2"/>
+  <line x1="460" y1="300" x2="523" y2="300" stroke="#2e6b62" stroke-width="2.5"/>
+  <circle cx="460" cy="300" r="4" fill="#3a2613"/>
+  <circle cx="523" cy="300" r="3.5" fill="#8b4513"/>
+
+  <text x="230" y="275" font-family="monospace" font-size="11" fill="#3a2613">Outer Ring: R = 150 mm (z = 504)</text>
+  <text x="230" y="295" font-family="monospace" font-size="11" fill="#2e6b62">Carrier Orbit: R = 100 mm (K = 24)</text>
+  <text x="230" y="315" font-family="monospace" font-size="11" fill="#8b4513">Satellite: R = 50 mm (z = 168)</text>
+  <text x="230" y="335" font-family="monospace" font-size="11" fill="#b22222">Active Mesh: 21 Nodes (K21)</text>
+
+  <text x="615" y="285" font-family="monospace" font-size="11" fill="#3a2613">project_db.json</text>
+  <text x="615" y="305" font-family="monospace" font-size="11" fill="#5c4024">Single Source of Truth</text>
+  <text x="615" y="325" font-family="monospace" font-size="11" fill="#2e6b62">CI/CD + STEP + PDF Verified</text>
+</svg>
