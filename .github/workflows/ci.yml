@@ -49,12 +49,17 @@ jobs:
         run: |
           python3 mechanics/spherical_gear_504.py --module 1.5 --sector 12
 
-      - name: Upload Klein Bottle audio, trajectory & 3D STL artifacts
+      - name: Verify inverted catenary arch & Klein equator sublation
+        run: |
+          python3 catenary/gaudi_catenary.py --no-gui
+
+      - name: Upload Klein Bottle audio, trajectory, catenary & 3D STL artifacts
         uses: actions/upload-artifact@v4
         with:
           name: gaudi-klein-m504-artifacts
           path: |
             viz/output/gaudi_klein_504.wav
             viz/output/gaudi_klein_6552.png
+            catenary/output/gaudi_catenary_sublation.png
             mechanics/output/*.stl
           retention-days: 30
