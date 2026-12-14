@@ -1,0 +1,111 @@
+{
+  "klein_manifold_M504": {
+    "topology": "Klein Bottle (K^2 = M^2 # M^2)",
+    "boundary": "empty",
+    "euler_characteristic": 0,
+    "sublation_operator": "!i",
+    "l1_cache_line_bytes": 64,
+    "cycles": {
+      "hypercycle_precession": 6552,
+      "macrocycle": 504,
+      "throat_twist_180": 168,
+      "tension_equator": 84,
+      "waltz_phrase": 72,
+      "triad_quantum": 3
+    },
+    "dual_cells": {
+      "z1_digital": {
+        "domain": "Mechanical Blueprint / Waltz-Funk",
+        "module": 24,
+        "polyrhythm": "24/32 (3:4)",
+        "revs_per_throat": 7,
+        "freq_hz": 240.0
+      },
+      "z2_analog": {
+        "domain": "Organic Geometry / March-Absurd",
+        "module": 21,
+        "polyrhythm": "21/24 (7:8)",
+        "revs_per_throat": 8,
+        "freq_hz": 210.0
+      }
+    },
+    "shift_nodes": {
+      "fibonacci_precession": 13,
+      "quintole_syncopation": 5
+    },
+    "hierarchy_504_3": [
+      {
+        "value": 504,
+        "role": "divisor",
+        "quotient": 1,
+        "function": "Full K^2 double-cover (720 deg)"
+      },
+      {
+        "value": 168,
+        "role": "divisor",
+        "quotient": 3,
+        "function": "Throat twist (180 deg), z1 <-> z2*"
+      },
+      {
+        "value": 84,
+        "role": "divisor",
+        "quotient": 6,
+        "function": "Tension equator |z1| = |z2|"
+      },
+      {
+        "value": 72,
+        "role": "divisor",
+        "quotient": 7,
+        "function": "Outer shell meso-fractal (24 x 3)"
+      },
+      {
+        "value": 24,
+        "role": "divisor",
+        "quotient": 21,
+        "function": "Cell z1 gear (8 triads)"
+      },
+      {
+        "value": 21,
+        "role": "divisor",
+        "quotient": 24,
+        "function": "Cell z2 ratchet (7 triads)"
+      },
+      {
+        "value": 13,
+        "role": "shift",
+        "remainder": -3,
+        "function": "Fibonacci axis precession"
+      },
+      {
+        "value": 9,
+        "role": "divisor",
+        "quotient": 56,
+        "function": "Triad square (3^2)"
+      },
+      {
+        "value": 7,
+        "role": "divisor",
+        "quotient": 72,
+        "function": "Atomic odd step (7/8)"
+      },
+      {
+        "value": 5,
+        "role": "shift",
+        "remainder": 4,
+        "function": "C^2 fourth-dimension modulation"
+      },
+      {
+        "value": 3,
+        "role": "divisor",
+        "quotient": 168,
+        "function": "Fractal scaling quantum (t -> 3t)"
+      },
+      {
+        "value": 11,
+        "role": "meta",
+        "quotient": null,
+        "function": "Integral closed matrix (9 + 2)"
+      }
+    ]
+  }
+}
