@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>База данных аналогий: 504–3 | Gizah (Digital) & Gaudi (Analog)</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --surface: #182028;
+    --surface-alt: #1f2933;
+    --border: #2d3a48;
+    --text: #e6edf3;
+    --text-muted: #8b9bb0;
+    --accent-gold: #e5b54f;
+    --accent-cyan: #4ea8de;
+    --accent-emerald: #3fb984;
+    --accent-rose: #e06c75;
+    --badge-div: rgba(78, 168, 222, 0.16);
+    --badge-shift: rgba(224, 108, 117, 0.18);
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1380px;
+    margin: 0 auto;
+  }
+  header {
+    background: linear-gradient(135deg, #161f29 0%, #1d2936 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px 30px;
+    margin-bottom: 24px;
+  }
+  header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    color: #ffffff;
+  }
+  header p {
+    color: var(--text-muted);
+    font-size: 14.5px;
+    max-width: 960px;
+  }
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .stat-pill {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .stat-pill strong {
+    color: var(--accent-gold);
+  }
+  .domain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .domain-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .domain-card h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+  }
+  .domain-card p {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .domain-card span.label {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-box {
+    flex: 1 1 280px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+  }
+  .search-box:focus {
+    border-color: var(--accent-cyan);
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  button.btn {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.btn:hover {
+    border-color: var(--accent-cyan);
+  }
+  button.btn.active {
+    background: var(--accent-cyan);
+    color: #0b1117;
+    border-color: var(--accent-cyan);
+    font-weight: 600;
+  }
+  button.btn-export {
+    background: rgba(63, 185, 132, 0.15);
+    border-color: var(--accent-emerald);
+    color: var(--accent-emerald);
+    font-weight: 600;
+  }
+  button.btn-export:hover {
+    background: var(--accent-emerald);
+    color: #0b1117;
+  }
+  .view-toggle {
+    display: flex;
+    gap: 8px;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(410px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .card:hover {
+    border-color: #465a70;
+    transform: translateY(-2px);
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .num-badge {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent-gold);
+    font-variant-numeric: tabular-nums;
+  }
+  .type-pill {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .type-div {
+    background: var(--badge-div);
+    color: var(--accent-cyan);
+  }
+  .type-shift {
+    background: var(--badge-shift);
+    color: var(--accent-rose);
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .field {
+    font-size: 13.5px;
+    background: var(--surface-alt);
+    padding: 9px 12px;
+    border-radius: 8px;
+    border-left: 3px solid var(--border);
+  }
+  .field.gizah {
+    border-left-color: var(--accent-gold);
+  }
+  .field.gaudi {
+    border-left-color: var(--accent-cyan);
+  }
+  .field.world {
+    border-left-color: var(--accent-emerald);
+  }
+  .field.moscow {
+    border-left-color: #a371f7;
+  }
+  .field-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+    font-weight: 700;
+  }
+  .table-wrapper {
+    display: none;
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-alt);
+    color: var(--accent-gold);
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+  }
+  tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .empty-state {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    display: none;
+  }
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>База данных архитектурно-математических аналогий: Ряд 504–3</h1>
+    <p>Интерактивный свод соответствий между числовой последовательностью <strong>504, 168, 84, 72, 24, 21, 13, 9, 7, 5, 3</strong> (11 уровней + мета-уровень 11), дискретным доменом Гизы (<strong>GIZAH — Digital Domain</strong>), непрерывным доменом Антонио Гауди (<strong>GAUDI — Analog Domain</strong>), ступенчатыми пирамидами мира (Боробудур, Саккара, Чичен-Ица) и высотной системой Москвы.</p>
+    <div class="stats-row">
+      <div class="stat-pill">Период синхронизации: <strong>504 (7 × 8 × 9)</strong></div>
+      <div class="stat-pill">Опорный модуль: <strong>168 м (504 / 3)</strong></div>
+      <div class="stat-pill">Пик Гауди: <strong>172,5 м (23 × 7,5 м)</strong></div>
+      <div class="stat-pill">Пик Гизы: <strong>146,6 м (280 локтей)</strong></div>
+      <div class="stat-pill">Точка пересечения профилей: <strong>(±33,88 м; 103,49 м)</strong></div>
+    </div>
+  </header>
+
+  <section class="domain-grid" id="domainGrid"></section>
+
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-box" placeholder="Поиск по числу, объекту (Боробудур, Гауди, Гиза, МГУ, 168...)">
+    <div class="filter-group">
+      <button class="btn active" data-filter="all">Все узлы (12)</button>
+      <button class="btn" data-filter="divisor">Делители 504 (9)</button>
+      <button class="btn" data-filter="shift">Узлы сдвига: 13, 5 (2)</button>
+      <button class="btn" data-filter="meta">Мета-уровень 11</button>
+    </div>
+    <div class="view-toggle">
+      <button class="btn active" id="btnCards">Карточки</button>
+      <button class="btn" id="btnTable">Таблица</button>
+      <button class="btn btn-export" id="btnExportJson">Скачать JSON</button>
+    </div>
+  </div>
+
+  <div class="cards-grid" id="cardsContainer"></div>
+
+  <div class="table-wrapper" id="tableContainer">
+    <table>
+      <thead>
+        <tr>
+          <th>Число</th>
+          <th>Статус в ряду 504</th>
+          <th>Концепт и метрика</th>
+          <th>GIZAH (Digital Domain)</th>
+          <th>GAUDI (Analog Domain)</th>
+          <th>Пирамиды мира (Боробудур и др.)</th>
+          <th>Московский узел</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="empty-state" id="emptyState">По вашему запросу совпадений не найдено.</div>
+</div>
+
+<script>
+const ANALOGIES_DB = [
+  {
+    "id": 1,
+    "number": 504,
+    "type": "Делитель 504 (504 / 1)",
+    "domain": "Математика и циклы",
+    "concept": "Полный период системы (7 × 8 × 9 = 2³ × 3² × 7)",
+    "gizah_digital": "Базовое произведение пирамидальных множителей (7 × 8 × 9); полный календарный макроцикл (3 недели = 504 часа)",
+    "gaudi_analog": "Интегральный объём и композиционный предел собора; гармонический резонанс 12- и 8-лучевых сечений",
+    "world_analogy": "Боробудур (Ява): ровно 504 статуи Будды на террасах ступенчатого комплекса",
+    "moscow_node": "Дворец Советов (проект, 415–495 м / 543 м н.у.м.) — верхний полюс оси",
+    "metric": "504 ед. / 543 м"
+  },
+  {
+    "id": 2,
+    "number": 168,
+    "type": "Делитель 504 (504 / 3)",
+    "domain": "Эталонный масштаб",
+    "concept": "Опорный модуль высотности и недельный цикл (168 часов)",
+    "gizah_digital": "Масштабированная пирамида Хеопса (+14,6% к 146,6 м; база 264 × 264 м, объём ~3,9 млн м³)",
+    "gaudi_analog": "Башня Иисуса Христа Саграда Фамилия (172,5 м; отметка 168 м отсекает верхний крест 4,5 м)",
+    "world_analogy": "Монумент Вашингтона (169,3 м) — сопоставимый обелиск-пирамида",
+    "moscow_node": "Зарядье (проект 8-й высотки, 275 м) / середина шкалы высоток (между 156 и 172 м)",
+    "metric": "168 м (23 × 7,5 м − 4,5 м)"
+  },
+  {
+    "id": 3,
+    "number": 84,
+    "type": "Делитель 504 (504 / 6)",
+    "domain": "Полумодуль и рельеф",
+    "concept": "Половина базового модуля (84 = 168 / 2)",
+    "gizah_digital": "Высота ступенчатых пирамид переходного типа (Медум — 91,7 м) и перепад плато Гизы над Нилом",
+    "gaudi_analog": "Верхняя зона перехода от свода апсиды (75 м) к поясу колоколен Апостолов (98,4 м)",
+    "world_analogy": "Ла-Данта (Гватемала, ~72 м) и Колокольня Ивана Великого (81 м)",
+    "moscow_node": "Главное здание МГУ на Воробьёвых горах (240 м + ~75–80 м рельеф = 435 м н.у.м.)",
+    "metric": "84 м / ~80 м рельеф"
+  },
+  {
+    "id": 4,
+    "number": 72,
+    "type": "Делитель 504 (504 / 7)",
+    "domain": "Сакральная геометрия",
+    "concept": "Седьмая доля полного цикла (72 × 7 = 504; 3 суток = 72 часа)",
+    "gizah_digital": "Уровень перекрытия 5 разгрузочных камер над Камерой Царя (~64–72 м, середина высоты пирамиды)",
+    "gaudi_analog": "Свод апсиды Саграда Фамилия (75 м = 10 × 7,5 м); угол наклона несущих рёбер ~72°",
+    "world_analogy": "Боробудур (Ява): ровно 72 ажурные колоколовидные ступы на 3 верхних круглых террасах",
+    "moscow_node": "Гостиница «Украина» (206 м / 330 м н.у.м.) — западная излучина",
+    "metric": "72 ед. / 72 ступы"
+  },
+  {
+    "id": 5,
+    "number": 24,
+    "type": "Делитель 504 (504 / 21)",
+    "domain": "Суточный и структурный шаг",
+    "concept": "Суточный цикл (24 часа) и парный множитель к 21",
+    "gizah_digital": "Кратность угловых и линейных секций кладки; 24-часовая ориентация по звёздам приполярной области",
+    "gaudi_analog": "Удвоенный 12-ричный модуль плана (90 м = 12 × 7,5 м; 24 сектора звёздчатого свода)",
+    "world_analogy": "Китайские императорские комплексы и солнечные циклы (24 сезона года)",
+    "moscow_node": "Дом на Котельнической набережной (176 м / 298 м н.у.м.) — устье Яузы",
+    "metric": "24 ед. / 24 этажа"
+  },
+  {
+    "id": 6,
+    "number": 21,
+    "type": "Делитель 504 (504 / 24)",
+    "domain": "Внутренние уровни",
+    "concept": "Трёхнедельный счёт в сутках (3 × 7 = 21)",
+    "gizah_digital": "Высота пола Камеры Царицы и начала Большой галереи в пирамиде Хеопса (~21 м = 40 царских локтей)",
+    "gaudi_analog": "Нижний ярус внутреннего пространства (между галереей 15 м и боковыми нефами 30 м)",
+    "world_analogy": "Зиккурат в Уре (Месопотамия) — сохранившаяся высота ярусов ~21 м",
+    "moscow_node": "Здание МИД России на Смоленской площади (172 м / 307 м н.у.м.)",
+    "metric": "21 м (40 локтей)"
+  },
+  {
+    "id": 7,
+    "number": 13,
+    "type": "Узел сдвига (вне 504, ост. 10)",
+    "domain": "Асимметрия и переход",
+    "concept": "Небесный цикл и фазовый сдвиг, переводящий замкнутый круг в спираль",
+    "gizah_digital": "Смещение оси внутренних коридоров пирамиды Хеопса на 7,29 м (14 локтей) к востоку от центральной оси",
+    "gaudi_analog": "Переход от 12 апостольских башен к 13-му центральному элементу (башня Марии / Иисуса Христа)",
+    "world_analogy": "Мезоамерика (майя и ацтеки): 13 уровней Верхнего небесного мира (Ометеотль)",
+    "moscow_node": "Шуховская башня на Шаболовке (160 м / 306 м н.у.м.) — южный мост между МГУ и Котельнической",
+    "metric": "13 уровней / сдвиг"
+  },
+  {
+    "id": 8,
+    "number": 9,
+    "type": "Делитель 504 (504 / 56)",
+    "domain": "Космологическая ярусность",
+    "concept": "Квадрат тройки (3² = 9), полнота ступенчатого восхождения",
+    "gizah_digital": "Девятка богов Гелиополя (Эннеада); 9 малых пирамид-спутниц в комплексе Гизы",
+    "gaudi_analog": "18 башен собора как удвоенная девятка (2 × 9); башни Евангелистов = 18 × 7,5 м (135 м)",
+    "world_analogy": "Пирамида Кукулькана (Чичен-Ица, Мексика): 9 основных ступеней (уровни Шибальбы)",
+    "moscow_node": "Дом на Кудринской площади (156 м / 301 м н.у.м.) — северо-запад Садового кольца",
+    "metric": "9 ступеней / 18 башен"
+  },
+  {
+    "id": 9,
+    "number": 7,
+    "type": "Делитель 504 (504 / 72)",
+    "domain": "Канон террас",
+    "concept": "Недельный и планетарный делитель (7 × 72 = 504)",
+    "gizah_digital": "Базовый множитель пропорций Гизы: высота 280 локтей (40 × 7), наклон 14/11 (2×7 / 11)",
+    "gaudi_analog": "Модульная основа 7,5 м и 7 таинств / 7 даров Святого Духа в символике порталов",
+    "world_analogy": "Зиккураты Месопотамии (Вавилон, Чога-Занбиль), Пирамида Ниш (Эль-Тахин), Акапана — канон 7 террас",
+    "moscow_node": "Высотка у Красных Ворот (138 м) и сам ансамбль «семи сестёр»",
+    "metric": "7 террас / 280 = 40×7"
+  },
+  {
+    "id": 10,
+    "number": 5,
+    "type": "Узел сдвига (вне 504, ост. 4)",
+    "domain": "Пятеричный баланс",
+    "concept": "Узел сдвига (504 mod 5 = 4), баланс центра и четырёх углов",
+    "gizah_digital": "5 разгрузочных камер над Камерой Царя; пирамидальная структура (4 грани + 1 вершина)",
+    "gaudi_analog": "Центральный пучок из 5 башен (1 башня Иисуса Христа + 4 башни Евангелистов) + «Отель Аттракцион» (1+4)",
+    "world_analogy": "Боробудур (5 квадратных галерей) и Гунунг-Паданг (Ява, 5 мегалитических террас)",
+    "moscow_node": "Гостиница «Ленинградская» (136 м / 271 м н.у.м.) — замыкающий узел на площади трёх вокзалов",
+    "metric": "5 башен ядра / 5 террас"
+  },
+  {
+    "id": 11,
+    "number": 3,
+    "type": "Делитель 504 (504 / 168)",
+    "domain": "Троичный базис",
+    "concept": "Минимальный структурный шаг (3 × 168 = 504) и треугольник",
+    "gizah_digital": "Треугольная грань как базовый полигон; три великие пирамиды на плато Гизы (Хуфу, Хафра, Менкаур)",
+    "gaudi_analog": "Три фасада Саграда Фамилия (Рождества, Страстей, Славы) и троичная симметрия сечений",
+    "world_analogy": "Древнейшие зиккураты (Ур — 3 террасы) и Боробудур (3 верхние круглые террасы нирваны)",
+    "moscow_node": "Московский Кремль / Колокольня Ивана Великого (81 м / 219 м н.у.м.) — геометрическое ядро",
+    "metric": "3 фасада / 3 пирамиды"
+  },
+  {
+    "id": 12,
+    "number": 11,
+    "type": "Мета-уровень (длина ряда)",
+    "domain": "Сквозная архитектоника",
+    "concept": "Полное число уровней системы (9 делителей + 2 узла сдвига = 11)",
+    "gizah_digital": "Пропорция полубазы Гизы (220 = 20 × 11 локтей; отношение 11/7); 11 погребальных шахт под пирамидой Джосера",
+    "gaudi_analog": "11-ступенчатая квантованная аппроксимация между огибающей Гауди и склоном пирамиды Хеопса",
+    "world_analogy": "Боробудур (1 внешняя платформа + 10 ярусов = 11 пространственных уровней) и 11 пирамид некрополя Дахшур",
+    "moscow_node": "Полная 11-узловая радиально-кольцевая и оптическая система Москвы (100% прямая видимость)",
+    "metric": "11 уровней / 11 шахт"
+  }
+];
+const DOMAINS_SUMMARY = [
+  {
+    "aspect": "Философия формы",
+    "gizah": "GIZAH — Digital Domain (Дискретная матрица)",
+    "gaudi": "GAUDI — Analog Domain (Непрерывное поле)",
+    "synthesis": "Переход от ступенчатого квантования массы к гладкой оболочке силовых линий"
+  },
+  {
+    "aspect": "Математический базис",
+    "gizah": "Целочисленная арифметика: 280 × 440 царских локтей (0,5236 м), угол 51°50′ (tan α = 14/11)",
+    "gaudi": "Дифференциальная геометрия: цепная линия z = H − a(cosh(x/a) − 1), гиперболоиды, модуль 7,5 м",
+    "synthesis": "Ряд 504–3 выступает мостом (ЦАП/АЦП) между линейным склоном и цепной кривой"
+  },
+  {
+    "aspect": "Конструкция и масса",
+    "gizah": "~2,3 млн каменных блоков, объём 2,59 млн м³, заполнение материалом 99,5%",
+    "gaudi": "Наклонные древовидные колонны и своды-оболочки, заполнение объёма ~12–15%",
+    "synthesis": "Гауди превосходит Гизу по высоте (+25,9 м: 172,5 против 146,6 м), сокращая площадь базы в 9,8 раза"
+  },
+  {
+    "aspect": "Вычислительный метод",
+    "gizah": "Воксельный массив слоёв (203 ряда кладки) с послойной передачей вертикального веса",
+    "gaudi": "Физический фуникулярный компьютер (подвесные нити с грузами в масштабе 1:10)",
+    "synthesis": "Гравитация решает уравнение равновесия в реальном времени без бокового распора"
+  }
+];
+
+let currentFilter = 'all';
+let currentSearch = '';
+let currentView = 'cards';
+
+const domainGrid = document.getElementById('domainGrid');
+DOMAINS_SUMMARY.forEach(item => {
+  const div = document.createElement('div');
+  div.className = 'domain-card';
+  div.innerHTML = `
+    <h3>${item.aspect}</h3>
+    <p><span class="label">Gizah:</span> ${item.gizah}</p>
+    <p><span class="label">Gaudi:</span> ${item.gaudi}</p>
+    <p><span class="label">Синтез:</span> ${item.synthesis}</p>
+  `;
+  domainGrid.appendChild(div);
+});
+
+function matchesFilter(item) {
+  if (currentFilter === 'divisor') return item.type.startsWith('Делитель');
+  if (currentFilter === 'shift') return item.type.startsWith('Узел сдвига');
+  if (currentFilter === 'meta') return item.type.startsWith('Мета-уровень');
+  return true;
+}
+
+function matchesSearch(item) {
+  if (!currentSearch) return true;
+  const q = currentSearch.toLowerCase();
+  return Object.values(item).some(val => String(val).toLowerCase().includes(q));
+}
+
+function render() {
+  const filtered = ANALOGIES_DB.filter(item => matchesFilter(item) && matchesSearch(item));
+  const cardsContainer = document.getElementById('cardsContainer');
+  const tableContainer = document.getElementById('tableContainer');
+  const tableBody = document.getElementById('tableBody');
+  const emptyState = document.getElementById('emptyState');
+
+  cardsContainer.innerHTML = '';
+  tableBody.innerHTML = '';
+
+  if (filtered.length === 0) {
+    cardsContainer.style.display = 'none';
+    tableContainer.style.display = 'none';
+    emptyState.style.display = 'block';
+    return;
+  }
+
+  emptyState.style.display = 'none';
+
+  filtered.forEach(item => {
+    const isShift = item.type.startsWith('Узел сдвига');
+    const pillClass = isShift ? 'type-shift' : 'type-div';
+
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-header">
+        <div>
+          <span class="num-badge">${item.number}</span>
+          <span style="color: var(--text-muted); font-size: 13px; margin-left: 8px;">• ${item.domain}</span>
+        </div>
+        <span class="type-pill ${pillClass}">${item.type}</span>
+      </div>
+      <div class="card-title">${item.concept} <span style="color: var(--accent-gold); font-size: 13px;">[${item.metric}]</span></div>
+      <div class="field gizah">
+        <span class="field-label">GIZAH • Digital Domain (Дискретная матрица)</span>
+        ${item.gizah_digital}
+      </div>
+      <div class="field gaudi">
+        <span class="field-label">GAUDI • Analog Domain (Непрерывное поле)</span>
+        ${item.gaudi_analog}
+      </div>
+      <div class="field world">
+        <span class="field-label">Ступенчатые пирамиды мира</span>
+        ${item.world_analogy}
+      </div>
+      <div class="field moscow">
+        <span class="field-label">Пространственный узел Москвы</span>
+        ${item.moscow_node}
+      </div>
+    `;
+    cardsContainer.appendChild(card);
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong style="color: var(--accent-gold); font-size: 16px;">${item.number}</strong></td>
+      <td><span class="type-pill ${pillClass}">${item.type}</span></td>
+      <td><strong>${item.concept}</strong><br><span style="color: var(--text-muted); font-size: 12px;">${item.metric}</span></td>
+      <td>${item.gizah_digital}</td>
+      <td>${item.gaudi_analog}</td>
+      <td>${item.world_analogy}</td>
+      <td>${item.moscow_node}</td>
+    `;
+    tableBody.appendChild(tr);
+  });
+
+  if (currentView === 'cards') {
+    cardsContainer.style.display = 'grid';
+    tableContainer.style.display = 'none';
+  } else {
+    cardsContainer.style.display = 'none';
+    tableContainer.style.display = 'block';
+  }
+}
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  currentSearch = e.target.value.trim();
+  render();
+});
+
+document.querySelectorAll('.filter-group .btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-group .btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+document.getElementById('btnCards').addEventListener('click', () => {
+  currentView = 'cards';
+  document.getElementById('btnCards').classList.add('active');
+  document.getElementById('btnTable').classList.remove('active');
+  render();
+});
+
+document.getElementById('btnTable').addEventListener('click', () => {
+  currentView = 'table';
+  document.getElementById('btnTable').classList.add('active');
+  document.getElementById('btnCards').classList.remove('active');
+  render();
+});
+
+document.getElementById('btnExportJson').addEventListener('click', () => {
+  const exportObj = {
+    title: "База данных аналогий: 504-3 | Gizah & Gaudi",
+    domains_summary: DOMAINS_SUMMARY,
+    analogies: ANALOGIES_DB
+  };
+  const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'baza_analogiy_504_3.json';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Da Vinchi !i Gaudi — K² Manifold & GAUDI Processor Visualizer</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #131822;
+    --border: #232d3f;
+    --text: #e2e8f0;
+    --muted: #8b9bb4;
+    --accent-mech: #38bdf8;
+    --accent-org: #f59e0b;
+    --accent-sub: #f43f5e;
+    --accent-ok: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  header {
+    padding: 14px 24px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  header h1 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  header h1 span.op { color: var(--accent-sub); font-family: monospace; }
+  .subtitle { font-size: 0.8rem; color: var(--muted); }
+  .controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  button {
+    background: #1e293b;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.15s;
+  }
+  button:hover { background: #2b3a52; border-color: #475569; }
+  button.active { background: var(--accent-ok); color: #06281e; border-color: var(--accent-ok); font-weight: 600; }
+  button.twist-btn { border-color: var(--accent-sub); color: #fda4af; }
+  button.twist-btn:hover { background: rgba(244, 63, 94, 0.15); }
+  label.slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-left: 6px;
+  }
+  main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 16px;
+    padding: 16px 24px;
+    flex: 1;
+  }
+  @media (max-width: 960px) {
+    main { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  canvas {
+    width: 100%;
+    border-radius: 6px;
+    background: #080a0f;
+    border: 1px solid #1b2230;
+  }
+  #kleinCanvas { height: 460px; cursor: grab; }
+  #kleinCanvas:active { cursor: grabbing; }
+  #rotorCanvas { height: 220px; }
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .metric {
+    background: #0d1119;
+    border: 1px solid #1e2636;
+    border-radius: 6px;
+    padding: 10px;
+  }
+  .metric .label { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+  .metric .val { font-family: 'Consolas', monospace; font-size: 1rem; font-weight: 600; }
+  .mech { color: var(--accent-mech); }
+  .org { color: var(--accent-org); }
+  .sub { color: var(--accent-sub); }
+  .cache-box {
+    margin-top: 10px;
+    background: #080a0f;
+    border: 1px solid #1e2636;
+    border-radius: 6px;
+    padding: 10px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    line-height: 1.5;
+    overflow-x: auto;
+  }
+  .flash-banner {
+    position: absolute;
+    top: 46px;
+    right: 24px;
+    background: rgba(244, 63, 94, 0.9);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: monospace;
+    opacity: 0;
+    transition: opacity 0.25s;
+    pointer-events: none;
+  }
+  .flash-banner.show { opacity: 1; }
+  .legend {
+    display: flex;
+    gap: 14px;
+    font-size: 0.75rem;
+    margin-top: 8px;
+    color: var(--muted);
+  }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Da Vinchi <span class="op">!i</span> Gaudi — <span style="font-weight:400">K² = M² # M²</span></h1>
+    <div class="subtitle">Sublation of Mechanical Blueprint (24/32) &amp; Organic Geometry (21/24) · Macrocycle M₅₀₄</div>
+  </div>
+  <div class="controls">
+    <button id="btnPlay" class="active">Pause</button>
+    <button id="btnStep">Step (+1)</button>
+    <button id="btnTwist" class="twist-btn">!i Twist (+168)</button>
+    <button id="btnReset">Reset</button>
+    <button id="btnAudio">Audio: OFF</button>
+    <label class="slider-wrap">
+      Speed
+      <input type="range" id="speedSlider" min="1" max="30" value="8">
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="card-header">
+      <span>3D Klein Bottle Immersion (∂K² = ∅, χ = 0)</span>
+      <span>Drag to rotate</span>
+    </div>
+    <div id="twistBanner" class="flash-banner">!i SUBLATION: z₁ ↔ z₂* (168-TICK THROAT TWIST)</div>
+    <canvas id="kleinCanvas"></canvas>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--accent-mech)"></i>z₁ Mechanical (24/32)</span>
+      <span><i class="dot" style="background:var(--accent-org)"></i>z₂ Organic (21/24)</span>
+      <span><i class="dot" style="background:var(--accent-sub)"></i>Throat Twist Node</span>
+    </div>
+  </section>
+
+  <section class="right-col">
+    <div class="card">
+      <div class="card-header">
+        <span>Dual-Cell Rotors &amp; Catenary Bridge (24:21)</span>
+        <span id="phaseLabel">Chirality: +1</span>
+      </div>
+      <canvas id="rotorCanvas"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span>L1 Cache Line State (gaudi_state64)</span>
+        <span>64-Byte SIMD Aligned</span>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="label">Macrocycle Tick (M₅₀₄)</div>
+          <div class="val" id="mTick">0 / 504</div>
+        </div>
+        <div class="metric">
+          <div class="label">Throat Countdown (168)</div>
+          <div class="val sub" id="mCountdown">168</div>
+        </div>
+        <div class="metric">
+          <div class="label">Rotor z₁ (Re, Im)</div>
+          <div class="val mech" id="mZ1">+1.000, +0.000i</div>
+        </div>
+        <div class="metric">
+          <div class="label">Rotor z₂ (Re, Im)</div>
+          <div class="val org" id="mZ2">+1.000, +0.000i</div>
+        </div>
+      </div>
+      <div class="cache-box" id="cacheDump"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const M504 = 504;
+  const THROAT_PERIOD = 168;
+  const FIB_13 = 13;
+  const TWO_PI = Math.PI * 2;
+
+  // State matching gaudi_state64
+  let state = {
+    tick: 0,
+    countdown: THROAT_PERIOD,
+    chirality: 1, // +1 or -1 (bit 0/1)
+    z1: { re: 1, im: 0 },
+    z2: { re: 1, im: 0 },
+    p13: { re: 1, im: 0 },
+    trail: [],
+    twistFlash: 0
+  };
+
+  let running = true;
+  let rotX = 0.55, rotY = 0.65;
+  let isDragging = false, lastMouse = { x: 0, y: 0 };
+
+  // Web Audio API Sonification
+  let audioCtx = null, oscL = null, oscR = null, gainNode = null, audioOn = false;
+
+  function toggleAudio() {
+    if (!audioOn) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const merger = audioCtx.createChannelMerger(2);
+        gainNode = audioCtx.createGain();
+        gainNode.gain.value = 0.06;
+
+        oscL = audioCtx.createOscillator();
+        oscR = audioCtx.createOscillator();
+        oscL.type = 'sine';
+        oscR.type = 'triangle';
+
+        oscL.connect(merger, 0, 0);
+        oscR.connect(merger, 0, 1);
+        merger.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        oscL.start();
+        oscR.start();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      gainNode.gain.setTargetAtTime(0.06, audioCtx.currentTime, 0.05);
+      audioOn = true;
+      btnAudio.textContent = 'Audio: ON';
+      btnAudio.classList.add('active');
+    } else {
+      if (gainNode) gainNode.gain.setTargetAtTime(0.0, audioCtx.currentTime, 0.05);
+      audioOn = false;
+      btnAudio.textContent = 'Audio: OFF';
+      btnAudio.classList.remove('active');
+    }
+  }
+
+  function complexMul(a, b) {
+    return {
+      re: a.re * b.re - a.im * b.im,
+      im: a.re * b.im + a.im * b.re
+    };
+  }
+
+  function stepGaudi() {
+    // Discrete mechanical step (24/32 = 3/4 harmonic) & organic progression (21/24 = 7/8)
+    const dTheta1 = (TWO_PI * 24) / (32 * 21);
+    const dTheta2 = (TWO_PI * 21) / (24 * 21) * state.chirality;
+    const dTheta13 = (TWO_PI * FIB_13) / M504;
+
+    const r1 = { re: Math.cos(dTheta1), im: Math.sin(dTheta1) };
+    const r2 = { re: Math.cos(dTheta2), im: Math.sin(dTheta2) };
+    const r13 = { re: Math.cos(dTheta13), im: Math.sin(dTheta13) };
+
+    state.z1 = complexMul(state.z1, r1);
+    state.z2 = complexMul(state.z2, r2);
+    state.p13 = complexMul(state.p13, r13);
+
+    state.tick = (state.tick + 1) % M504;
+    state.countdown--;
+
+    // Sublation Operator (!i) at every 168-tick throat twist
+    if (state.countdown <= 0) {
+      const oldZ1 = { ...state.z1 };
+      const oldZ2 = { ...state.z2 };
+      // z1 <-> z2* with Fibonacci precession modulation
+      state.z1 = complexMul({ re: oldZ2.re, im: -oldZ2.im }, state.p13);
+      state.z2 = { re: oldZ1.re, im: -oldZ1.im };
+      state.chirality *= -1;
+      state.countdown = THROAT_PERIOD;
+      state.twistFlash = 25;
+    }
+
+    // Normalize to prevent floating-point drift
+    const norm1 = Math.hypot(state.z1.re, state.z1.im) || 1;
+    const norm2 = Math.hypot(state.z2.re, state.z2.im) || 1;
+    state.z1.re /= norm1; state.z1.im /= norm1;
+    state.z2.re /= norm2; state.z2.im /= norm2;
+// Map angles (u, v) on Klein Bottle
+const u = (state.tick / M504) * TWO_PI;
+const v = Math.atan2(state.z1.im, state.z1.re) + Math.atan2(state.z2.im, state.z2.re);
+state.trail.push({ u, v, chirality: state.chirality, twist: state.countdown === THROAT_PERIOD });
+if (state.trail.length > 220) state.trail.shift();
+if (audioOn && oscL && oscR) {
+const baseFreq = 220;
+const f1 = baseFreq * (1 + 0.25 * state.z1.re);
+const f2 = baseFreq * (21 / 24) * (1 + 0.25 * state.z2.im * state.chirality);
+oscL.frequency.setTargetAtTime(f1, audioCtx.currentTime, 0.02);
+oscR.frequency.setTargetAtTime(f2, audioCtx.currentTime, 0.02);
+}
+}
+// Figure-8 Klein Bottle Immersion Parametric Equations
+function kleinPoint(u, v) {
+const r = 2.6;
+const halfU = u * 0.5;
+const cosU = Math.cos(u), sinU = Math.sin(u);
+const cosH = Math.cos(halfU), sinH = Math.sin(halfU);
+const sinV = Math.sin(v), sin2V = Math.sin(2 * v);
+const term = r + cosH * sinV - sinH * sin2V;
+const x = term * cosU;
+const y = term * sinU;
+const z = sinH * sinV + cosH * sin2V;
+return { x, y, z };
+}
+function project3D(p, w, h) {
+// Rotate Y then X
+let x1 = p.x * Math.cos(rotY) - p.z * Math.sin(rotY);
+let z1 = p.x * Math.sin(rotY) + p.z * Math.cos(rotY);
+let y2 = p.y * Math.cos(rotX) - z1 * Math.sin(rotX);
+let z2 = p.y * Math.sin(rotX) + z1 * Math.cos(rotX);
+const fov = 420;
+const dist = 8.5;
+const scale = fov / (dist + z2);
+return {
+x: w * 0.5 + x1 * scale,
+y: h * 0.5 + y2 * scale,
+z: z2
+};
+}
+// Canvas Setup
+const kleinCanvas = document.getElementById('kleinCanvas');
+const kCtx = kleinCanvas.getContext('2d');
+const rotorCanvas = document.getElementById('rotorCanvas');
+const rCtx = rotorCanvas.getContext('2d');
+function resizeCanvases() {
+[kleinCanvas, rotorCanvas].forEach(c => {
+const rect = c.getBoundingClientRect();
+c.width = rect.width * devicePixelRatio;
+c.height = rect.height * devicePixelRatio;
+});
+}
+window.addEventListener('resize', resizeCanvases);
+resizeCanvases();
+// Mouse interaction for 3D Klein Bottle
+kleinCanvas.addEventListener('mousedown', e => {
+isDragging = true;
+lastMouse = { x: e.clientX, y: e.clientY };
+});
+window.addEventListener('mouseup', () => isDragging = false);
+window.addEventListener('mousemove', e => {
+if (!isDragging) return;
+rotY += (e.clientX - lastMouse.x) * 0.008;
+rotX += (e.clientY - lastMouse.y) * 0.008;
+lastMouse = { x: e.clientX, y: e.clientY };
+});
+function drawKlein() {
+const w = kleinCanvas.width, h = kleinCanvas.height;
+kCtx.clearRect(0, 0, w, h);
+// Wireframe Mesh
+const uSteps = 36, vSteps = 20;
+kCtx.lineWidth = 1 * devicePixelRatio;
+for (let i = 0; i < uSteps; i++) {
+const u = (i / uSteps) * TWO_PI;
+kCtx.beginPath();
+for (let j = 0; j <= vSteps; j++) {
+const v = (j / vSteps) * TWO_PI;
+const pt = project3D(kleinPoint(u, v), w, h);
+if (j === 0) kCtx.moveTo(pt.x, pt.y);
+else kCtx.lineTo(pt.x, pt.y);
+}
+kCtx.strokeStyle = i % 12 === 0 ? 'rgba(244, 63, 94, 0.28)' : 'rgba(56, 189, 248, 0.12)';
+kCtx.stroke();
+}
+for (let j = 0; j < vSteps; j++) {
+const v = (j / vSteps) * TWO_PI;
+kCtx.beginPath();
+for (let i = 0; i <= uSteps; i++) {
+const u = (i / uSteps) * TWO_PI;
+const pt = project3D(kleinPoint(u, v), w, h);
+if (i === 0) kCtx.moveTo(pt.x, pt.y);
+else kCtx.lineTo(pt.x, pt.y);
+}
+kCtx.strokeStyle = 'rgba(245, 158, 11, 0.1)';
+kCtx.stroke();
+}
+// Active State Trajectory
+for (let i = 1; i < state.trail.length; i++) {
+const prev = state.trail[i - 1];
+const curr = state.trail[i];
+const p1 = project3D(kleinPoint(prev.u, prev.v), w, h);
+const p2 = project3D(kleinPoint(curr.u, curr.v), w, h);
+kCtx.beginPath();
+kCtx.moveTo(p1.x, p1.y);
+kCtx.lineTo(p2.x, p2.y);
+const alpha = i / state.trail.length;
+kCtx.lineWidth = 2.5 * devicePixelRatio;
+kCtx.strokeStyle = curr.chirality > 0
+? rgba(56, 189, 248, ${alpha})
+: rgba(245, 158, 11, ${alpha});
+kCtx.stroke();
+if (curr.twist) {
+kCtx.beginPath();
+kCtx.arc(p2.x, p2.y, 5 * devicePixelRatio, 0, TWO_PI);
+kCtx.fillStyle = '#f43f5e';
+kCtx.fill();
+}
+}
+// Current Head Marker
+if (state.trail.length > 0) {
+const head = state.trail[state.trail.length - 1];
+const hp = project3D(kleinPoint(head.u, head.v), w, h);
+kCtx.beginPath();
+kCtx.arc(hp.x, hp.y, 6 * devicePixelRatio, 0, TWO_PI);
+kCtx.fillStyle = '#ffffff';
+kCtx.fill();
+}
+}
+function drawRotorsAndCatenary() {
+const w = rotorCanvas.width, h = rotorCanvas.height;
+rCtx.clearRect(0, 0, w, h);
+const cx1 = w * 0.24, cx2 = w * 0.76, cy = h * 0.5;
+const rad = Math.min(w * 0.15, h * 0.34);
+// Catenary curve connecting z1 and z2
+const p1x = cx1 + state.z1.re * rad;
+const p1y = cy - state.z1.im * rad;
+const p2x = cx2 + state.z2.re * rad;
+const p2y = cy - state.z2.im * rad;
+rCtx.beginPath();
+const steps = 40;
+const sag = (35 * devicePixelRatio) * state.chirality * (0.6 + 0.4 * state.p13.re);
+for (let i = 0; i <= steps; i++) {
+const t = i / steps;
+const x = p1x + (p2x - p1x) * t;
+// Catenary-like cosh profile
+const catenaryOffset = (Math.cosh((t - 0.5) * 2.4) - Math.cosh(1.2)) * sag;
+const y = p1y + (p2y - p1y) * t - catenaryOffset;
+if (i === 0) rCtx.moveTo(x, y);
+else rCtx.lineTo(x, y);
+}
+rCtx.strokeStyle = state.twistFlash > 0 ? '#f43f5e' : '#10b981';
+rCtx.lineWidth = 2 * devicePixelRatio;
+rCtx.stroke();
+// Draw Rotor Circles
+function drawUnitCircle(cx, cy, z, color, label) {
+rCtx.beginPath();
+rCtx.arc(cx, cy, rad, 0, TWO_PI);
+rCtx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+rCtx.lineWidth = 1.5 * devicePixelRatio;
+rCtx.stroke();
+const zx = cx + z.re * rad;
+const zy = cy - z.im * rad;
+rCtx.beginPath();
+rCtx.moveTo(cx, cy);
+rCtx.lineTo(zx, zy);
+rCtx.strokeStyle = color;
+rCtx.lineWidth = 2.5 * devicePixelRatio;
+rCtx.stroke();
+rCtx.beginPath();
+rCtx.arc(zx, zy, 5 * devicePixelRatio, 0, TWO_PI);
+rCtx.fillStyle = color;
+rCtx.fill();
+rCtx.fillStyle = '#94a3b8';
+rCtx.font = ${11 * devicePixelRatio}px monospace;
+rCtx.textAlign = 'center';
+rCtx.fillText(label, cx, cy + rad + 16 * devicePixelRatio);
+}
+drawUnitCircle(cx1, cy, state.z1, '#38bdf8', 'z₁ [24/32]');
+drawUnitCircle(cx2, cy, state.z2, '#f59e0b', 'z₂ [21/24]');
+}
+  function updateUI() {
+    document.getElementById('mTick').textContent = `${state.tick} / ${M504}`;
+    document.getElementById('mCountdown').textContent = `${state.countdown}`;
+    document.getElementById('mZ1').textContent = `${state.z1.re.toFixed(3)}, ${state.z1.im >= 0 ? '+' : ''}${state.z1.im.toFixed(3)}i`;
+    document.getElementById('mZ2').textContent = `${state.z2.re.toFixed(3)}, ${state.z2.im >= 0 ? '+' : ''}${state.z2.im.toFixed(3)}i`;
+    document.getElementById('phaseLabel').textContent = `Chirality: ${state.chirality > 0 ? '+1 (0x0)' : '-1 (0x1)'}`;
+
+    const banner = document.getElementById('twistBanner');
+    if (state.twistFlash > 0) {
+      banner.classList.add('show');
+      state.twistFlash--;
+    } else {
+      banner.classList.remove('show');
+    }
+
+    // Simulated 64-byte L1 SIMD Cache Line representation
+    const toHex = (f) => {
+      const buf = new ArrayBuffer(4);
+      new Float32Array(buf)[0] = f;
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    };
+    const line0 = `0x00 [z1] : ${toHex(state.z1.re)} ${toHex(state.z1.im)} | [z2] : ${toHex(state.z2.re)} ${toHex(state.z2.im)}`;
+    const line1 = `0x20 [p13]: ${toHex(state.p13.re)} ${toHex(state.p13.im)} | [meta]: chir=${state.chirality > 0 ? '00' : '01'} cnt=${state.countdown.toString(16).padStart(4, '0')}`;
+    document.getElementById('cacheDump').textContent = `${line0}\n${line1}`;
+  }
+
+  // Controls
+  const btnPlay = document.getElementById('btnPlay');
+  const btnStep = document.getElementById('btnStep');
+  const btnTwist = document.getElementById('btnTwist');
+  const btnReset = document.getElementById('btnReset');
+  const btnAudio = document.getElementById('btnAudio');
+  const speedSlider = document.getElementById('speedSlider');
+
+  btnPlay.onclick = () => {
+    running = !running;
+    btnPlay.textContent = running ? 'Pause' : 'Play';
+    btnPlay.classList.toggle('active', running);
+  };
+
+  btnStep.onclick = () => {
+    running = false;
+    btnPlay.textContent = 'Play';
+    btnPlay.classList.remove('active');
+    stepGaudi();
+    updateUI();
+  };
+
+  btnTwist.onclick = () => {
+    const stepsToNext = state.countdown;
+    for (let i = 0; i < stepsToNext; i++) stepGaudi();
+    updateUI();
+  };
+
+  btnReset.onclick = () => {
+    state = {
+      tick: 0,
+      countdown: THROAT_PERIOD,
+      chirality: 1,
+      z1: { re: 1, im: 0 },
+      z2: { re: 1, im: 0 },
+      p13: { re: 1, im: 0 },
+      trail: [],
+      twistFlash: 0
+    };
+    updateUI();
+  };
+
+  btnAudio.onclick = toggleAudio;
+
+  let frameCounter = 0;
+  function loop() {
+    if (!isDragging && running) rotY += 0.002;
+    if (running) {
+      const speed = parseInt(speedSlider.value, 10);
+      if (speed >= 10) {
+        const stepsPerFrame = Math.floor(speed / 8);
+        for (let i = 0; i < stepsPerFrame; i++) stepGaudi();
+      } else {
+        frameCounter++;
+        if (frameCounter >= Math.max(1, 11 - speed)) {
+          stepGaudi();
+          frameCounter = 0;
+        }
+      }
+      updateUI();
+    }
+    drawKlein();
+    drawRotorsAndCatenary();
+    requestAnimationFrame(loop);
+  }
+
+  updateUI();
+  loop();
+})();
+</script>
+</body>
+</html>
