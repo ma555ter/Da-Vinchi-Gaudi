@@ -5,3 +5,4 @@ viz/output/
 *.so
 mechanics/output/
 *.stl
+catenary/output/
