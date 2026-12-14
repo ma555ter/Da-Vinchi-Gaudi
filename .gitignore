@@ -3,3 +3,5 @@ build/
 viz/output/
 *.o
 *.so
+mechanics/output/
+*.stl
