@@ -1,0 +1,55 @@
+name: GAUDI Processor CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-klein-simd:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install NASM & GCC toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nasm gcc
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy matplotlib
+
+      - name: Validate project_db.json schema & invariants
+        run: |
+          python3 -c '
+          import json
+          db = json.load(open("project_db.json", encoding="utf-8"))
+          assert db["meta"]["sync_period_ticks"] == 504
+          assert db["meta"]["throat_module_ticks"] == 168
+          assert len(db["fractal_nodes_504_3"]) == 12
+          print("project_db.json validated successfully.")
+          '
+
+      - name: Assemble x86-64 SIMD kernel & verify 6552 ticks
+        run: |
+          python3 viz/klein_sonification.py --no-gui --ticks 6552
+
+      - name: Upload Klein Bottle audio & trajectory artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaudi-klein-m504-artifacts
+          path: |
+            viz/output/gaudi_klein_504.wav
+            viz/output/gaudi_klein_6552.png
+          retention-days: 30
