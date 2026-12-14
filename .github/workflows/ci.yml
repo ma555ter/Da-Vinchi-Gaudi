@@ -45,11 +45,16 @@ jobs:
         run: |
           python3 viz/klein_sonification.py --no-gui --ticks 6552
 
-      - name: Upload Klein Bottle audio & trajectory artifacts
+      - name: Verify 3-DOF spherical gear kinematics & generate STL meshes
+        run: |
+          python3 mechanics/spherical_gear_504.py --module 1.5 --sector 12
+
+      - name: Upload Klein Bottle audio, trajectory & 3D STL artifacts
         uses: actions/upload-artifact@v4
         with:
           name: gaudi-klein-m504-artifacts
           path: |
             viz/output/gaudi_klein_504.wav
             viz/output/gaudi_klein_6552.png
+            mechanics/output/*.stl
           retention-days: 30
