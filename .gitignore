@@ -1,0 +1,5 @@
+
+build/
+viz/output/
+*.o
+*.so
